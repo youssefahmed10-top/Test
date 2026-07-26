@@ -1,5 +1,9 @@
+using Domain.Contract;
 using Microsoft.EntityFrameworkCore;
 using Presistence.Data;
+using Presistence.Repositores;
+using Services;
+using ServicesAbstraction.Contract;
 
 namespace Task
 {
@@ -22,6 +26,11 @@ namespace Task
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             
             });
+
+            builder.Services.AddScoped<ITaskItemRepository, TaskItemRepository>();
+            builder.Services.AddScoped<ITaskItemService,TaskItemService>();
+            builder.Services.AddScoped<IAuthService, AuthService>();
+
 
             var app = builder.Build();
 
